@@ -31,9 +31,9 @@ Data Scientist with ~8 years across pharma (Amgen) and financial services (Ameri
 
 ### 🧬 [Clinical Trial Intelligence System](https://github.com/Shrikant-Sharma/clinical-trial-rag) · [Live demo](https://shrikant-clinical-rag.streamlit.app)
 
-Agentic RAG pipeline over 484 ClinicalTrials.gov oncology protocols (3,264 chunks). Phase 2 upgraded the baseline to a LangGraph-orchestrated **Corrective RAG (CRAG)** pattern with LLM-as-judge document relevance grading, query rewriting on poor retrieval, and bounded retries. Three independent refusal gates were empirically validated when gibberish input scored 0.91 cosine similarity but was correctly refused by the grader. PubMedBERT embeddings, FAISS retrieval, Groq Llama 3.3 70B with source-cited responses. Two-mode UI lets users A/B the agentic flow against the baseline pipeline. Evaluated retrieval and generation with RAGAS-equivalent metrics across a 25-query stress test and 3 chunking strategies.
+Agentic RAG pipeline over 484 ClinicalTrials.gov oncology protocols (3,264 chunks). Phase 2 upgraded the baseline to a LangGraph-orchestrated Corrective RAG (CRAG) pattern with LLM-as-judge document relevance grading, query rewriting on poor retrieval, and bounded retries. Three independent refusal gates were empirically validated when gibberish input scored 0.91 cosine similarity but was correctly refused by the grader. Phase 3 added a cross-encoder reranker (MS-MARCO MiniLM-L-6-v2) for two-stage retrieval before deduplication, fixing a documented bi-encoder failure where generic trastuzumab studies ranked above actually-relevant trastuzumab-deruxtecan (T-DXd) chunks on HER2-positive antibody-drug-conjugate queries. PubMedBERT embeddings, FAISS retrieval, Groq Llama 3.3 70B with source-cited responses. Two-mode UI lets users A/B the agentic flow against the baseline pipeline. Live demo includes graceful rate-limit handling. Evaluated retrieval and generation with RAGAS-equivalent metrics across a 25-query stress test and 3 chunking strategies.
 
-**Built with:** Python, LangGraph, Sentence Transformers (PubMedBERT), Groq Llama 3.3 70B, FAISS, RAGAS, Streamlit, Git
+**Built with:** Python, LangGraph, Sentence Transformers, PubMedBERT, MS-MARCO Cross-Encoder, Groq Llama 3.3 70B, FAISS, RAGAS, Streamlit, Git
 
 ---
 
