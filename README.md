@@ -65,13 +65,13 @@ Built with: Python, scikit-learn, XGBoost, imbalanced-learn, SHAP, PyTorch, DoWh
 
 ---
 
-### 📈 [Complaint Volume Forecast](https://github.com/Shrikant-Sharma/complaint-volume-forecast)
+### 📈 [Complaint Volume Forecast](https://github.com/Shrikant-Sharma/complaint-volume-forecast) · [Live page](https://complaint-volume-forecast.streamlit.app)
 
 Weekly time series forecasts of consumer complaint volume for nine product lines, one to eight weeks ahead, from the CFPB's public Consumer Complaint Database (18.5M complaints, 2018 to 2026). Four methods each give a number and a range: a four-week mean, a seasonal baseline, and Poisson and negative binomial regressions. A back-test stands at 156 past weeks and keeps 27,504 forecasts, each made only from earlier weeks.
 
 The simple method won, and that is the finding. In my run of November 27, 2026, six weeks ahead, the negative binomial model's error was 9.2% of volume against 10.1% for the four-week mean, but the interval on that gap from resampled blocks of weeks runs from -2.3 to +1.0 points, and the baseline was better on 6 of 9 lines. Every range was counted, not assumed: Poisson's 80% range held 23% of weeks, the negative binomial's 80%. One spike week (36,320 complaints against a usual 373) sent an unguarded model's next forecast to 3.8 quintillion until I took spikes out of its history.
 
-From forecast to staff. An integer program (SciPy, HiGHS) turns the forecast into whole agents by team, and a replay of 151 real weeks prices each service level: the 80% level cost 12.7% over perfect foresight and fully handled 90% of weeks. I plan to 80%, because each step above it cost $45 and then $82 for every minute it rescued. A weekly job on GitHub Actions fetches new counts, logs every forecast and scores it once the real count can be trusted, and it ran once on AWS EC2. Handling times and costs are stated assumptions, not a real operation. The reasoning is in [DECISIONS.md](https://github.com/Shrikant-Sharma/complaint-volume-forecast/blob/main/DECISIONS.md).
+From forecast to staff. An integer program (SciPy, HiGHS) turns the forecast into whole agents by team, and a replay of 151 real weeks prices each service level: the 80% level cost 12.7% over perfect foresight and fully handled 90% of weeks. I plan to 80%, because each step above it cost $45 and then $82 for every minute it rescued. A weekly job on GitHub Actions runs every Monday: it fetches new counts, logs every forecast and scores it once the real count can be trusted, and it ran once on AWS EC2. Handling times and costs are stated assumptions, not a real operation. The reasoning is in [DECISIONS.md](https://github.com/Shrikant-Sharma/complaint-volume-forecast/blob/main/DECISIONS.md).
 
 Also measured. An add-on forecasts 51 states, from 18 to 14,000 complaints a week. A hierarchical Bayesian count model in PyMC tied a four-week mean on error (10.7% each) and cut its bias from -7.1% to -0.4%, while one LightGBM model across units (mlforecast) was worse on 16 of 17 small units. Each gap was checked over five and three training seeds, and no gain on error survived.
 
