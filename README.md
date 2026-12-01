@@ -47,15 +47,15 @@ Built with: Python, LangGraph, Sentence Transformers, PubMedBERT, MS-MARCO Cross
 
 ### 🩺 [Patient Risk Stratification Pipeline](https://github.com/Shrikant-Sharma/patient-risk-stratification) · [Live API](https://fcwkvdgi7lo2hp2xtfmyxzieia0xmfwr.lambda-url.us-east-1.on.aws/docs)
 
-End-to-end ML pipeline on the UCI Heart Disease dataset (303 patients, 13 clinical features). Trained 5 classification models (Logistic Regression, Random Forest, XGBoost, SVM, PyTorch NN) with MLflow experiment tracking, then tuned the top 3 via RandomizedSearchCV with 5-fold cross-validation. Tuned XGBoost reached 0.95 AUC-ROC with 0.93 recall at the clinical operating threshold.
+Heart disease risk model on the public UCI Heart Disease data (303 patients, 13 clinical inputs). I compared five model families (Logistic Regression, Random Forest, XGBoost, SVM, a PyTorch network) and serve tuned XGBoost with exact SHAP explanations for every prediction. Nested cross-validated AUC 0.88 (0.87 to 0.89 over five training seeds), and 0.96 on 61 held-back patients.
 
-Built to be defensible, not just accurate. A missed high-risk patient costs more than a false alarm, so the threshold was tuned toward recall deliberately and the model ships with SHAP TreeExplainer for global and per-patient explanations plus calibration analysis (Brier 0.092, reliability curves) rather than raw scores taken on trust.
+Version 2 (November 2026) is an audit of my own first version. I had picked the threshold on the test set and reported recall 0.93 on the same patients; on patients the model never saw, that cut gives 0.83. I moved SMOTE inside the cross-validation folds, chose the threshold on out-of-fold scores from a stated cost (one missed patient counts as 3 false alarms: recall 0.92, precision 0.63), compared raw, Platt and isotonic calibration and kept the raw score, and checked every quoted gain across five seeds.
 
-Phase 2 added causal inference and survival analysis on the NHEFS cohort (Hernán-Robins canon, 1,629 subjects): estimated the ATT of smoking cessation on weight via propensity score matching and G-computation, with three-way convergence within 0.2 kg of the IPW reference. Cox PH and Random Survival Forest agreed at 0.80 test concordance for 10-year mortality, both showing the significant unadjusted Kaplan-Meier difference was pure age confounding.
+Served as a FastAPI service on AWS Lambda and Render, with a data dictionary, a request log and a drift check whose PSI limits are measured at the window size: the textbook 0.10 limit alerted in 76% of unchanged windows of 50. A replay caught all 3 shifted patient streams. 29 tests run on every push in GitHub Actions. The monitoring has seen replayed patients only.
 
-Deployed as a REST API via FastAPI on AWS Lambda (containerized through ECR, served by Mangum), with input and prediction distributions monitored for drift.
+On the public NHEFS cohort (1,629 people), quitting smoking raised weight by 3.27 kg among quitters by propensity score matching, beside 3.47 kg by G-computation and 3.34 kg by weighting. I reran the placebo, random-cause and subset checks on the headline estimator itself. Cox PH and a random survival forest agreed at 0.80 concordance for 10-year mortality, and the unadjusted survival gap was explained by age.
 
-Built with: Python, Scikit-learn, XGBoost, PyTorch, SHAP, DoWhy, lifelines, scikit-survival, MLflow, FastAPI, Pydantic, Docker, AWS Lambda, ECR, Mangum, Git
+Built with: Python, scikit-learn, XGBoost, imbalanced-learn, SHAP, PyTorch, DoWhy, lifelines, scikit-survival, MLflow, FastAPI, Pydantic, Docker, AWS Lambda, ECR, Mangum, Render, GitHub Actions
 
 ---
 
