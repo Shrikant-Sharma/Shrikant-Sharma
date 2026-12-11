@@ -12,13 +12,13 @@ I test a model against the simple alternative and use the one that wins.
 
 ### [Clinical Trial Intelligence System](https://github.com/Shrikant-Sharma/clinical-trial-rag) · [Live app](https://shrikant-clinical-rag.streamlit.app/)
 
-A LangGraph and Streamlit assistant that answers from 484 trial registry records with citations. Over 5 Amazon Bedrock runs it passed 39–41 of 50 answerable prompts, with no wrong answer and no failed refusal on 20 prompts. A release gate run by GitHub Actions holds it to 150 offline checks and retrieval limits on a 70-question set.
+A LangGraph and Streamlit assistant that answers from 484 trial registry records with citations. Over 5 Amazon Bedrock runs it passed 39–41 of 50 answerable prompts, with no wrong answer and no failed refusal on 20 prompts. A release gate run by GitHub Actions holds it to 169 offline checks, retrieval limits on a 70-question set and a 14-item prompt-injection test: 10 of 14 held, and 4 got through. From the 350 stored answers, a median of 2.6 seconds and about $0.0005 an answer at list price.
 
 `Python` `LangGraph` `Amazon Bedrock` `PubMedBERT` `FAISS` `BM25` `cross-encoder reranking` `MLflow` `GitHub Actions` `Streamlit`
 
 ### [Patient Risk Stratification Pipeline](https://github.com/Shrikant-Sharma/patient-risk-stratification) · [Live API](https://fcwkvdgi7lo2hp2xtfmyxzieia0xmfwr.lambda-url.us-east-1.on.aws/docs)
 
-A 13-feature XGBoost heart-disease model, validated with fold-specific oversampling and repeated nested cross-validation: across 5 seeds, AUC ranged from 0.874 to 0.888, versus 0.957 on the 61-patient test split. Deployed as a FastAPI service on AWS Lambda (container image) and Render; both matched 20 reference predictions within 0.0001.
+A 13-feature XGBoost heart-disease model, validated with fold-specific oversampling and repeated nested cross-validation: across 5 seeds, AUC ranged from 0.874 to 0.888, versus 0.957 on the 61-patient test split. Deployed as a FastAPI service on AWS Lambda (container image) and Render; both matched 20 reference predictions within 0.0001. In a load test the API held 200 requests a second on a laptop, with a 95th percentile of 20 ms and no errors; on AWS Lambda it passed a 500 ms limit at 2 and 10 requests a second and failed it at 5. 35 offline checks run on every push.
 
 `Python` `scikit-learn` `XGBoost` `TreeSHAP` `causal inference` `propensity-score matching` `MLflow` `FastAPI` `Docker` `Amazon ECR` `AWS Lambda`
 
