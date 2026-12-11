@@ -22,7 +22,7 @@ A 13-feature XGBoost heart-disease model, validated with fold-specific oversampl
 
 `Python` `scikit-learn` `XGBoost` `TreeSHAP` `causal inference` `propensity-score matching` `MLflow` `FastAPI` `Docker` `Amazon ECR` `AWS Lambda`
 
-### [Payment Transaction Anomaly Detection](https://github.com/Shrikant-Sharma/pharma-compliance-spend-analytics) · [Tableau dashboard](https://public.tableau.com/app/profile/shrikant.sharma/viz/pharma_compliance_dashboard/GeographicSpecialtyOverview)
+### [Payment Transaction Anomaly Detection](https://github.com/Shrikant-Sharma/payment-transaction-anomaly-detection) · [Tableau dashboard](https://public.tableau.com/app/profile/shrikant.sharma/viz/pharma_compliance_dashboard/GeographicSpecialtyOverview)
 
 Screened 288,942 physician payment profiles with within-specialty z-scores, IQR rules and an Isolation Forest. The methods agreed on 1,600 profiles and disagreed on 7,398 (Cohen’s kappa 0.289), giving 3 distinct review groups. The same 5 features were rebuilt in PySpark from 988,821 transactions and matched pandas to the cent.
 
