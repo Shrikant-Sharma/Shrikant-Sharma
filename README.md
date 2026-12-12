@@ -37,7 +37,7 @@ Benchmarked 4 forecasting methods over 156 weekly origins and 27,504 forecasts. 
 ## Skills
 
 - **Languages & Libraries:** Python, SQL, R, pandas, NumPy, scikit-learn, XGBoost, LightGBM, PyTorch, statsmodels, SciPy, PyMC, PySpark
-- **Machine Learning & Statistics:** logistic regression, random forests, gradient boosting, classification, feature engineering, anomaly detection, conformal prediction, probability calibration, SHAP, TF-IDF, A/B testing (A/B/n), uplift modeling, causal inference, time-series forecasting, quantile forecasting, mixed-integer linear programming
+- **Machine Learning & Statistics:** logistic regression, random forests, gradient boosting, deep learning (PyTorch, Hugging Face Transformers), classification, feature engineering, anomaly detection, conformal prediction, probability calibration, SHAP, TF-IDF, A/B testing (A/B/n), uplift modeling, causal inference, time-series forecasting, quantile forecasting, mixed-integer linear programming
 - **Generative AI & NLP:** Amazon Bedrock, LangGraph, tool calling, MCP, retrieval-augmented generation (RAG), natural language processing (NLP), Hugging Face Transformers, PEFT/LoRA, FAISS, BM25, cross-encoder reranking, rubric-based LLM evaluation
 - **Cloud & Data Platforms:** AWS Lambda, Amazon SageMaker, Amazon EC2, Amazon ECR, Databricks, Delta Lake, Spark SQL, Snowflake, DuckDB, data pipelines
 - **Tools & Platforms:** Git, CI/CD (GitHub Actions), Docker, MLflow, FastAPI, Streamlit, Tableau, pytest, model deployment
