@@ -1,6 +1,6 @@
 # Shrikant Sharma
 
-**Data Scientist | Machine Learning, Generative AI, NLP | Python, SQL, AWS**
+**Data Scientist | Applied Scientist | ML & AI Engineer | Generative AI, LLM Agents, RAG, NLP | Python, SQL, AWS**
 
 I am a data scientist with approximately 8 years of experience turning operational data into models and tools people act on: review queues, forecasts, LLM assistants and agents, built in Python and SQL.
 
