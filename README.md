@@ -44,6 +44,8 @@ Benchmarked 4 forecasting methods over 156 weekly origins and 27,504 forecasts. 
 
 ## Connect
 
-Open to Data Scientist, Applied Scientist and Machine Learning Engineer roles in any industry, and open to relocation.
+Open to Data Scientist, Applied Scientist, Machine Learning Engineer and AI Engineer roles in any industry, and open to relocation.
 
-[Website](https://shrikant-sharma.github.io) · [LinkedIn](https://linkedin.com/in/shrikant-sharma)
+Email me at [sharma29.shri@gmail.com](mailto:sharma29.shri@gmail.com), or message me on [LinkedIn](https://linkedin.com/in/shrikant-sharma).
+
+[Website](https://shrikant-sharma.github.io) · [Email](mailto:sharma29.shri@gmail.com) · [LinkedIn](https://linkedin.com/in/shrikant-sharma)
